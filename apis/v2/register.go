@@ -6,33 +6,26 @@ import (
 )
 
 const (
-	CustomDataCRDResourceKind   = "CustomData"
-	CustomDataCRDResourcePlural = "CustomDatas"
-
-	GroupVersion = "v2"
 	GroupName    = "vijays.com"
-	Group        = GroupName + "/" + GroupVersion
+	GroupVersion = "v2"
 
-	CustomDataCRDName = CustomDataCRDResourcePlural + "." + GroupName
+	CustomDataKind         = "CustomData"
+	CustomDataResource     = "customdatas"
+	CustomDataResourceFull = CustomDataResource + "." + GroupName
 )
 
 var (
 	SchemeGroupVersion = schema.GroupVersion{Group: GroupName, Version: GroupVersion}
-
-	SchemeBuilder = &scheme.Builder{GroupVersion: SchemeGroupVersion}
-
-	AddToScheme = SchemeBuilder.AddToScheme
+	SchemeBuilder      = &scheme.Builder{GroupVersion: SchemeGroupVersion}
+	AddToScheme        = SchemeBuilder.AddToScheme
 )
 
 func init() {
 	SchemeBuilder.Register(&CustomData{}, &CustomDataList{})
 }
 
+// Resource returns the GroupResource for a given resource name. Useful for
+// building API errors that reference this group.
 func Resource(resource string) schema.GroupResource {
-	switch resource {
-	case "customdata":
-		return schema.GroupResource{Group: GroupName, Resource: CustomDataCRDResourceKind}
-	default:
-		return schema.GroupResource{}
-	}
+	return SchemeGroupVersion.WithResource(resource).GroupResource()
 }

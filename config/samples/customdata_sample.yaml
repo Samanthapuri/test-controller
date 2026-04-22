@@ -1,0 +1,17 @@
+apiVersion: vijays.com/v2
+kind: CustomData
+metadata:
+  name: example
+  namespace: default
+spec:
+  data:
+    - name: log-level
+      value: info
+    - name: feature-x-enabled
+      value: "true"
+    - name: db-password
+      value: s3cret-shhh
+      sensitive: true
+    - name: api-token
+      value: tok_live_abc123
+      sensitive: true
